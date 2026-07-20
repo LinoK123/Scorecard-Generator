@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kallibr Facility Scorecard Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <!-- ============ ON-SCREEN CHROME (never printed) ============ -->
+  <div class="chrome">
+    <div class="wrap">
+
+      <header class="site">
+        <div class="brand">
+          <img id="appbar-logo" alt="Kallibr Training">
+          <span class="lockup">Facility Scorecard</span>
+        </div>
+      </header>
+
+      <!-- compact upload — the REAL file input / drag-drop (wired in app.js) -->
+      <div class="uploader" id="dropzone">
+        <div class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        </div>
+        <div class="u-txt">
+          <strong>Drop the saved .xlsx here</strong>
+          <span>one site per file · or click to browse</span>
+        </div>
+        <div class="u-cta">Choose file</div>
+        <input type="file" id="fileinput" accept=".xlsx,.xlsm,.xls">
+      </div>
+      <p class="privacy"><b>Read in your browser</b> — nothing is uploaded or stored.</p>
+
+      <!-- shown only when a workbook holds more than one site block -->
+      <div class="sitepick hidden" id="sitepick">
+        <div class="q">This file contains more than one site — which one do you want?</div>
+        <div id="sitepick-buttons"></div>
+      </div>
+
+      <!-- shown once a scorecard is rendered -->
+      <div class="toolbar hidden" id="toolbar">
+        <label for="repdate">Reporting date</label>
+        <input type="date" id="repdate">
+        <button class="btn" id="printbtn">Print / Save as PDF</button>
+        <button class="btn ghost" id="resetbtn">Start over</button>
+        <div class="spacer"></div>
+        <div class="fname" id="fname"></div>
+      </div>
+
+      <div class="warnings hidden" id="warnings"></div>
+
+      <!-- ============ HOW TO USE IT ============ -->
+      <section class="how" id="how">
+        <div class="how-head">
+          <span class="eyebrow">How to use it</span>
+          <h2>Prep it <b>in Excel</b>, finish it <b>on the site</b>.</h2>
+        </div>
+
+        <ol class="flow">
+
+          <li class="step" style="--i:0">
+            <div class="copy">
+              <div class="stepnum">1</div>
+              <div class="kicker"><span class="pip"></span><span>In Excel</span></div>
+              <h3>Enter the information</h3>
+            </div>
+            <div class="media">
+              <div class="frame">
+                <div class="bar"><i></i><i></i><i></i><span class="cap">Scorecard template.xlsx</span></div>
+                <div class="canvas"><img class="shot" data-shot="s1" alt="Enter the information"></div>
+              </div>
+            </div>
+          </li>
+
+          <div class="link"><svg viewBox="0 0 200 120"><path d="M100 4 C60 34 60 60 100 76 C140 92 140 108 100 116"/><circle class="end" cx="100" cy="116" r="4.5"/></svg></div>
+
+          <li class="step rev" style="--i:1">
+            <div class="copy">
+              <div class="stepnum">2</div>
+              <div class="kicker"><span class="pip"></span><span>In Excel</span></div>
+              <h3>Copy the rectangle for your site</h3>
+            </div>
+            <div class="media">
+              <div class="frame">
+                <div class="bar"><i></i><i></i><i></i><span class="cap">Master data — all sites.xlsx</span></div>
+                <div class="canvas"><img class="shot" data-shot="s2" alt="Copy the rectangle for your site"></div>
+              </div>
+            </div>
+          </li>
+
+          <div class="link flip"><svg viewBox="0 0 200 120"><path d="M100 4 C60 34 60 60 100 76 C140 92 140 108 100 116"/><circle class="end" cx="100" cy="116" r="4.5"/></svg></div>
+
+          <li class="step" style="--i:2">
+            <div class="copy">
+              <div class="stepnum">3</div>
+              <div class="kicker"><span class="pip"></span><span>In Excel</span></div>
+              <h3>Paste into a blank workbook &amp; save</h3>
+            </div>
+            <div class="media">
+              <div class="frame">
+                <div class="bar"><i></i><i></i><i></i><span class="cap">Book1 — Excel</span></div>
+                <div class="canvas"><img class="shot" data-shot="s3" alt="Paste into a blank workbook and save"></div>
+              </div>
+            </div>
+          </li>
+
+          <div class="link"><svg viewBox="0 0 200 120"><path d="M100 4 C60 34 60 60 100 76 C140 92 140 108 100 116"/><circle class="end" cx="100" cy="116" r="4.5"/></svg></div>
+
+          <li class="step rev" style="--i:3">
+            <div class="copy">
+              <div class="stepnum">4</div>
+              <div class="kicker"><span class="pip"></span><span>On the site</span></div>
+              <h3>Upload to the site</h3>
+            </div>
+            <div class="media">
+              <div class="frame">
+                <div class="bar"><i></i><i></i><i></i><span class="cap">Scorecard Generator</span></div>
+                <div class="canvas"><img class="shot" data-shot="s4" alt="Upload to the site"></div>
+              </div>
+            </div>
+          </li>
+
+          <div class="link flip"><svg viewBox="0 0 200 120"><path d="M100 4 C60 34 60 60 100 76 C140 92 140 108 100 116"/><circle class="end" cx="100" cy="116" r="4.5"/></svg></div>
+
+          <li class="step" style="--i:4">
+            <div class="copy">
+              <div class="stepnum">5</div>
+              <div class="kicker"><span class="pip"></span><span>On the site</span></div>
+              <h3>Your scorecard appears</h3>
+            </div>
+            <div class="media">
+              <div class="frame">
+                <div class="bar"><i></i><i></i><i></i><span class="cap">Kallibr_Scorecard_VIC.pdf</span></div>
+                <div class="canvas"><img class="shot" data-shot="s5" alt="Your scorecard appears"></div>
+              </div>
+            </div>
+          </li>
+
+          <div class="link"><svg viewBox="0 0 200 120"><path d="M100 4 C60 34 60 60 100 76 C140 92 140 108 100 116"/><circle class="end" cx="100" cy="116" r="4.5"/></svg></div>
+
+          <li class="step rev" style="--i:5">
+            <div class="copy">
+              <div class="stepnum">6</div>
+              <div class="kicker"><span class="pip"></span><span>On the site</span></div>
+              <h3>Save it as a PDF</h3>
+            </div>
+            <div class="media">
+              <div class="frame">
+                <div class="bar"><i></i><i></i><i></i><span class="cap">Print</span></div>
+                <div class="canvas"><img class="shot" data-shot="s6" alt="Save it as a PDF"></div>
+              </div>
+            </div>
+          </li>
+
+        </ol>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ============ THE REPORT (the only thing that prints) ============ -->
+  <div class="page-wrap hidden" id="page-wrap">
+    <div id="report"></div>
+  </div>
+
+  <script src="js/xlsx.full.min.js"></script>
+  <script src="js/courses.js"></script>
+  <script src="js/logo.js"></script>
+  <script src="js/steps.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
